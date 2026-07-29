@@ -1,5 +1,6 @@
 const todos = [];
 let edit_index = null;
+const button_name = document.getElementById("main_button");
 
 function add_todo(value){
      todos.push(value);
@@ -15,23 +16,20 @@ function read_value() {
             return;
         }
         add_todo(input_value);
-
-
-        draw_todo();
-        input_element.value = "";
+   
     }
 
     else{
 
         todos[edit_index] = input_value;
         edit_index = null;
-        draw_todo();
-        input_element.value = "";
 
-        const button_name = document.getElementById("main_button");
-        button_name.innerHTML = "Add todo";
         
-}
+        button_name.textContent = "Add todo";
+        
+    }
+    draw_todo();
+    input_element.value = "";
 }
 
 function draw_todo(){
@@ -56,8 +54,7 @@ function draw_todo(){
         edit.textContent = "Edit";
         edit.addEventListener("click",function(){
 
-            const button_name = document.getElementById("main_button");
-            button_name.innerHTML = "Save";
+            button_name.textContent = "Save";
 
             const input_element = document.getElementById("given_input")                        
             input_element.value = todos[i];
